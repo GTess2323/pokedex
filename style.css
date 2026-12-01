@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2e;
+  color: #eee;
+  margin: 0;
+}
+
+/* The content below the header is centered and limited in width */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- Top bar ---------- */
+/* The header itself is full width (no max-width) */
+header {
+  background: #ef5350;
+  padding: 15px 20px;
+}
+
+/* The inside of the header lines up with the container below */
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  margin: 0;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  width: 280px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #ef5350;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #555;
+  cursor: default;
+}
+
+/* The search button is dark so it stands out on the red header */
+header button {
+  background: #1e1e2e;
+}
+
+#message {
+  color: #ffb86b;
+  min-height: 20px;
+}
+
+/* ---------- Two-column layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  /* left takes the rest, right is 360px */
+  gap: 20px;
+  align-items: start;
+}
+
+
+/* ---------- Left column: cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: #2a2a3d;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: #3a3a55;
+}
+
+.card.selected {
+  border-color: #ef5350;
+}
+
+/* the card that is open on the right */
+.card img {
+  width: 96px;
+  height: 96px;
+}
+
+.card h3 {
+  font-size: 14px;
+  margin: 4px 0;
+  text-transform: capitalize;
+}
+
+.card p {
+  margin: 0;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+/* ---------- Right column: details ---------- */
+#detailsPanel {
+  background: #2a2a3d;
+  border-radius: 10px;
+  padding: 20px;
+  position: sticky;
+  /* stays visible while the left column scrolls */
+  top: 20px;
+}
+
+#placeholder {
+  color: #aaa;
+  text-align: center;
+  margin: 40px 0;
+}
+
+#details {
+  text-align: center;
+}
+
+#details img {
+  width: 200px;
+  height: 200px;
+}
+
+#details h2 {
+  margin: 5px 0;
+  text-transform: capitalize;
+}
+
+#details p {
+  margin: 4px 0;
+}
+
+#details h3 {
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+/* One stat row: name, number, bar */
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 14px;
+  text-align: left;
+}
+
+.stat-name {
+  width: 120px;
+  text-transform: capitalize;
+}
+
+.stat-value {
+  width: 30px;
+}
+
+.bar-background {
+  flex: 1;
+  background: #444;
+  border-radius: 4px;
+  height: 10px;
+}
+
+.bar {
+  background: #4caf50;
+  height: 10px;
+  border-radius: 4px;
+}
+
+/* ---------- Small screens: one column ---------- */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  #detailsPanel {
+    position: static;
+    order: -1;
+  }
+
+  /* details first */
+  input {
+    width: 100%;
+  }
+
+  form {
+    width: 100%;
+  }
+}

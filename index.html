@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar: title + search -->
+  <header>
+    <div class="header-inner">
+      <h1>Pokédex</h1>
+      <form id="searchForm">
+        <input id="searchInput" type="text" placeholder="Name or number (e.g. pikachu or 25)">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Everything below the header sits in a centered container -->
+  <div class="container">
+
+  <p id="message"></p>
+
+  <!-- Two columns: list on the left, details on the right -->
+  <main class="layout">
+
+    <!-- LEFT COLUMN -->
+    <section class="left">
+      <div id="list" class="grid"></div>
+
+      <div class="pagination">
+        <button id="prevButton">Previous</button>
+        <span id="pageText"></span>
+        <button id="nextButton">Next</button>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <aside id="detailsPanel">
+      <p id="placeholder">Select a Pokémon to see its details.</p>
+
+      <div id="details" class="hidden">
+        <img id="detailImage" src="" alt="">
+        <h2 id="detailName"></h2>
+        <p id="detailType"></p>
+        <p id="detailHeight"></p>
+        <p id="detailWeight"></p>
+        <h3>Stats</h3>
+        <div id="stats">
+          <!-- <div class="stat-row">
+            <span class="stat-name"></span>
+            <span class="stat-value"></span>
+            <div class="bar-background">
+              <div class="bar" style="width: 50%;"></div>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
